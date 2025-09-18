@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Все машины в мире</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        #car-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .car-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+            width: 250px;
+            padding: 15px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+        .car-card img {
+            max-width: 100%;
+            border-radius: 5px;
+            height: 140px;
+            object-fit: cover;
+        }
+        .car-card h3 {
+            margin: 10px 0 5px;
+        }
+        .car-card p {
+            margin: 2px 0;
+            font-size: 0.9rem;
+        }
+        form {
+            max-width: 400px;
+            margin: 30px auto 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+        }
+        form label {
+            display: block;
+            margin-top: 10px;
+        }
+        form input, form select {
+            width: 100%;
+            padding: 7px;
+            margin-top: 5px;
+            box-sizing: border-box;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+        form button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            font-size: 1rem;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background: #2471a3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Все машины в мире - МиниБаза</h1>
+        <p>Небольшая демонстрация популярных моделей автомобилей</p>
+    </header>
+
+    <section id="car-list">
+        <!-- Машины будут здесь -->
+    </section>
+
+    <section>
+        <form id="car-form">
+            <h2>Добавить машину</h2>
+            <label for="brand">Марка:</label>
+            <input type="text" id="brand" name="brand" required />
+
+            <label for="model">Модель:</label>
+            <input type="text" id="model" name="model" required />
+
+            <label for="year">Год выпуска:</label>
+            <input type="number" id="year" name="year" min="1886" max="2025" required />
+
+            <label for="country">Страна производства:</label>
+            <input type="text" id="country" name="country" required />
+
+            <label for="imageUrl">Ссылка на изображение:</label>
+            <input type="url" id="imageUrl" name="imageUrl" required />
+
+            <button type="submit">Добавить машину</button>
+        </form>
+    </section>
+
+    <script>
+        const carListEl = document.getElementById('car-list');
+        const carForm = document.getElementById('car-form');
+
+        // Массив машин (пример)
+        const cars = [
+            {
+                brand: "Toyota",
+                model: "Camry",
+                year: 2020,
+                country: "Япония",
+                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Toyota_Camry_XV70_front_20200119.jpg/320px-Toyota_Camry_XV70_front_20200119.jpg"
+            },
+            {
+                brand: "Ford",
+                model: "Mustang",
+                year: 2021,
+                country: "США",
+                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/2018_Ford_Mustang_GT_5.0_front_6.15.18.jpg/320px-2018_Ford_Mustang_GT_5.0_front_6.15.18.jpg"
+            },
+            {
+                brand: "BMW",
+                model: "X5",
+                year: 2019,
+                country: "Германия",
+                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/BMW_X5_xDrive_40d_Steptronic_M_Sport_Automatic_3.0_Front.jpg/320px-BMW_X5_xDrive_40d_Steptronic_M_Sport_Automatic_3.0_Front.jpg"
+            },
+            {
+                brand: "Lada",
+                model: "Vesta",
+                year: 2022,
+                country: "Россия",
+                imageUrl: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Lada_Vesta.jpg/320px-Lada_Vesta.jpg"
+            },
+            {
+                brand: "Hyundai",
+                model: "Solaris",
+                year: 2021,
+                country: "Южная Корея",
+                imageUrl: "https://www.google.com/url?sa=i&url=https%3A%2F%2Fhyundai.drom.ru%2Fsolaris%2F&psig=AOvVaw3cH88I1_-Sn2CKyNjAJ3XW&ust=1758293380762000&source=images&cd=vfe&opi=89978449&ved=0CBEQjRxqFwoTCPjWybTH4o8DFQAAAAAdAAAAABAE"
+            }
+        ];
+
+        function renderCars() {
+            carListEl.innerHTML = '';
+            cars.forEach(car => {
+                const carCard = document.createElement('div');
+                carCard.className = 'car-card';
+                carCard.innerHTML = `
+                    <img src="${car.imageUrl}" alt="${car.brand} ${car.model}" />
+                    <h3>${car.brand} ${car.model}</h3>
+                    <p><strong>Год:</strong> ${car.year}</p>
+                    <p><strong>Страна:</strong> ${car.country}</p>
+                `;
+                carListEl.appendChild(carCard);
+            });
+        }
+
+        carForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const newCar = {
+                brand: carForm.brand.value.trim(),
+                model: carForm.model.value.trim(),
+                year: parseInt(carForm.year.value),
+                country: carForm.country.value.trim(),
+                imageUrl: carForm.imageUrl.value.trim()
+            };
+
+            cars.push(newCar);
+            renderCars();
+            carForm.reset();
+        });
+
+        // Изначальный рендер
+        renderCars();
+    </script>
+</body>
+</html>
